@@ -1,0 +1,33 @@
+2026-03-22 19:48:21,144 - src.core.embedding.sentence_transformer_embedder - INFO - Загрузка модели: sentence-transformers/all-MiniLM-L6-v2
+2026-03-22 19:48:21,179 - sentence_transformers.SentenceTransformer - INFO - Use pytorch device_name: mps
+2026-03-22 19:48:21,179 - sentence_transformers.SentenceTransformer - INFO - Load pretrained SentenceTransformer: sentence-transformers/all-MiniLM-L6-v2
+2026-03-22 19:48:25,335 - src.core.embedding.sentence_transformer_embedder - INFO - Модель загружена, размерность: 384
+2026-03-22 19:48:25,461 - httpx - INFO - HTTP Request: GET http://localhost:6333/collections "HTTP/1.1 200 OK"
+2026-03-22 19:48:25,464 - __main__ - INFO - Загрузка по категориям: ['cs.LG']
+2026-03-22 19:48:25,464 - src.collectors.arxiv_collector - INFO - Поиск в категории: cs.LG (Machine Learning)
+2026-03-22 19:48:25,464 - arxiv - INFO - Requesting page (first: True, try: 0): https://export.arxiv.org/api/query?search_query=cat%3Acs.LG&id_list=&sortBy=submittedDate&sortOrder=descending&start=0&max_results=10
+2026-03-22 19:48:26,156 - arxiv - INFO - Got first page: 10 of 258190 total results
+2026-03-22 19:48:26,307 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19229v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:26,389 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19222v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:26,470 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19221v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:26,549 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19220v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:26,628 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19219v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:26,709 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19216v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:26,796 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19209v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:26,876 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19204v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:26,954 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19198v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:27,034 - src.collectors.arxiv_collector - WARNING - Не удалось скачать PDF https://arxiv.org/pdf/2603.19186v1: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1123)>
+2026-03-22 19:48:27,034 - src.collectors.arxiv_collector - INFO -   Категория cs.LG: добавлено 10 статей
+2026-03-22 19:48:27,034 - src.collectors.arxiv_collector - INFO - Всего загружено статей: 10
+2026-03-22 19:48:28,674 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:29,104 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:29,595 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:30,058 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:30,538 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:31,064 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:31,633 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:32,254 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:32,754 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:33,302 - httpx - INFO - HTTP Request: PUT http://localhost:6333/collections/article_chunks/points?wait=true "HTTP/1.1 200 OK"
+2026-03-22 19:48:33,307 - httpx - INFO - HTTP Request: GET http://localhost:6333/collections/article_chunks "HTTP/1.1 200 OK"
+2026-03-22 19:48:33,324 - httpx - INFO - HTTP Request: POST http://localhost:6333/collections/article_chunks/points/scroll "HTTP/1.1 200 OK"
