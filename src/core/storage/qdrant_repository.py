@@ -1,6 +1,3 @@
-# src/core/storage/qdrant_repository.py
-"""Репозиторий для работы с Qdrant - ТОЛЬКО CRUD операции"""
-
 from typing import List, Optional, Dict, Any
 import uuid
 
@@ -14,39 +11,30 @@ from qdrant_client.models import (
     MatchValue,
 )
 
+from src.config.config_schema import Config
 from src.core.models.chunk import Chunk
 from src.core.storage.interfaces import IChunkRepository
 
 
 class QdrantChunkRepository(IChunkRepository):
-    """
-    Репозиторий для чанков в Qdrant
-    Отвечает ТОЛЬКО за CRUD операции
-    НЕ содержит логики поиска по сходству
-    """
+    def __init__(self, config: Config):
+        self.collection_name = config.qdrant.collection_name
+        self.vector_size = config.qdrant.vector_size
+        self.use_local = config.qdrant.use_local
+        self.host = config.qdrant.host
+        self.port = config.qdrant.port
 
-    def __init__(
-            self,
-            collection_name: str,
-            vector_size: int,
-            use_local: bool = True,
-            local_path: str = "./qdrant_data",
-            host: str = "localhost",
-            port: int = 6333
-    ):
-        self.collection_name = collection_name
-        self.vector_size = vector_size
-        self.use_local = use_local
-
-        if use_local:
-            self._client = QdrantClient(path=local_path)
+        if config.qdrant.use_local:
+            self._client = QdrantClient(path=config.qdrant.local_path)
         else:
-            self._client = QdrantClient(host=host, port=port)
+            self._client = QdrantClient(host=config.qdrant.host, port=config.qdrant.port)
 
         self._ensure_collection()
 
     def _ensure_collection(self):
-        """Создает коллекцию если не существует"""
+        """
+        Create collections if it doesn't exist
+        """
         collections = self._client.get_collections().collections
         if self.collection_name not in [c.name for c in collections]:
             self._client.create_collection(
@@ -58,7 +46,9 @@ class QdrantChunkRepository(IChunkRepository):
             )
 
     def save(self, chunks: List[Chunk], vectors: List[List[float]]) -> List[str]:
-        """Сохраняет чанки с векторами"""
+        """
+        Save chunks with vectors
+        """
         if not chunks or not vectors:
             return []
 
@@ -75,6 +65,8 @@ class QdrantChunkRepository(IChunkRepository):
                 "date": chunk.metadata.get("date"),
                 "source": chunk.metadata.get("source"),
                 "total_chunks": chunk.metadata.get("total_chunks"),
+                "arxiv_url": chunk.metadata.get("arxiv_url"),
+                "category": chunk.metadata.get("category")
             }
             payload = {k: v for k, v in payload.items() if v is not None}
 
@@ -84,7 +76,9 @@ class QdrantChunkRepository(IChunkRepository):
         return [chunk.id for chunk in chunks]
 
     def _ensure_uuid(self, chunk: Chunk) -> str:
-        """Гарантирует, что ID чанка - валидный UUID"""
+        """
+        Guarantees that chunk id is valid
+        """
         try:
             uuid.UUID(chunk.id)
             return chunk.id
@@ -97,7 +91,9 @@ class QdrantChunkRepository(IChunkRepository):
             return new_id
 
     def find_by_id(self, chunk_id: str) -> Optional[Dict[str, Any]]:
-        """Находит чанк по ID"""
+        """
+        Find chunk by id
+        """
         result = self._client.retrieve(
             collection_name=self.collection_name,
             ids=[chunk_id],
@@ -117,7 +113,9 @@ class QdrantChunkRepository(IChunkRepository):
         }
 
     def find_by_article(self, article_id: str) -> List[Chunk]:
-        """Находит все чанки статьи"""
+        """
+        Find article by ID
+        """
         filter_condition = Filter(
             must=[FieldCondition(key="article_id", match=MatchValue(value=article_id))]
         )
@@ -145,7 +143,9 @@ class QdrantChunkRepository(IChunkRepository):
         return chunks
 
     def delete_by_article(self, article_id: str) -> bool:
-        """Удаляет все чанки статьи"""
+        """
+        Delete article by ID
+        """
         filter_condition = Filter(
             must=[FieldCondition(key="article_id", match=MatchValue(value=article_id))]
         )
@@ -163,7 +163,9 @@ class QdrantChunkRepository(IChunkRepository):
         return True
 
     def get_all_articles(self, limit: int = 1000) -> List[Dict[str, Any]]:
-        """Получает список всех статей"""
+        """
+        Get all articles
+        """
         scroll_result = self._client.scroll(
             collection_name=self.collection_name,
             limit=limit,
@@ -183,11 +185,11 @@ class QdrantChunkRepository(IChunkRepository):
                     "date": payload.get("date", ""),
                     "source": payload.get("source", ""),
                     "total_chunks": payload.get("total_chunks", 0),
+                    "arxiv_url": payload.get("arxiv_url", "")
                 }
         return list(articles.values())
 
     def get_stats(self) -> Dict[str, Any]:
-        """Получает статистику"""
         collection_info = self._client.get_collection(self.collection_name)
         return {
             "collection_name": self.collection_name,

@@ -1,6 +1,3 @@
-# src/pipeline/steps/embedding_step.py
-"""Шаг пайплайна - генерация эмбеддингов"""
-
 from typing import List, Tuple
 
 from src.core.models.chunk import Chunk
@@ -9,7 +6,6 @@ from src.pipeline.interfaces import IPipelineStep
 
 
 class EmbeddingStep(IPipelineStep[List[Chunk], Tuple[List[Chunk], List[List[float]]]]):
-    """Шаг генерации эмбеддингов для чанков"""
 
     def __init__(self, embedder: IEmbedder):
         self._embedder = embedder

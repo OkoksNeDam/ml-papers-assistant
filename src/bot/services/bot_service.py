@@ -12,8 +12,6 @@ from src.pipeline.search_pipeline import SearchPipeline
 
 
 class BotService:
-    """Фасад для работы бота"""
-
     def __init__(
             self,
             chunker: IChunker,
@@ -21,7 +19,7 @@ class BotService:
             repository: IChunkRepository,
             chunk_searcher: IChunkSearcher,
             aggregator: IResultAggregator,
-            max_file_size: int = 20 * 1024 * 1024,
+            max_file_size: int = 100 * 1024 * 1024,
             allowed_extensions: List[str] = None,
             temp_dir: str = "./temp"
     ):
@@ -32,17 +30,16 @@ class BotService:
         self._aggregator = aggregator
         self.max_file_size = max_file_size
         self.allowed_extensions = allowed_extensions or [
-            '.txt', '.py', '.json', '.csv', '.md', '.xml', '.html', '.css', '.js'
+            '.txt', '.pdf'
         ]
         self.temp_dir = temp_dir
 
         os.makedirs(temp_dir, exist_ok=True)
 
     def search(self, query_article: Article, limit: int = 10) -> List[Dict[str, Any]]:
-        """Поиск похожих статей"""
         pipeline = SearchPipeline(
             chunker=self._chunker,
             chunk_searcher=self._chunk_searcher,
             aggregator=self._aggregator
         )
-        return pipeline.execute(query_article, limit=limit, chunks_per_query=5)
+        return pipeline.execute(query_article, limit=limit)

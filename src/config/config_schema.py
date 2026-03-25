@@ -1,11 +1,8 @@
-"""Простая конфигурация без сложных зависимостей"""
-
 import os
 from typing import Optional, List
 from dataclasses import dataclass, field
 from dotenv import load_dotenv
 
-# Загружаем .env файл
 load_dotenv()
 
 
@@ -14,6 +11,7 @@ class ChunkingConfig:
     """Конфигурация чанкинга"""
     chunk_size: int = 500
     chunk_overlap: int = 100
+    separators: Optional[List[str]] = None
 
 
 @dataclass
@@ -31,7 +29,7 @@ class QdrantConfig:
     port: int = 6333
     use_local: bool = True
     local_path: str = "./qdrant_data"
-    vector_size: Optional[int] = None
+    vector_size: Optional[int] = 384
 
 
 @dataclass
@@ -47,9 +45,9 @@ class SearchConfig:
 class BotConfig:
     """Конфигурация Telegram бота"""
     token: Optional[str] = None
-    max_file_size: int = 20 * 1024 * 1024
+    max_file_size: int = 100 * 1024 * 1024
     allowed_extensions: List[str] = field(default_factory=lambda: [
-        '.txt', '.py', '.json', '.csv', '.md', '.xml', '.html', '.css', '.js'
+        '.txt', '.pdf'
     ])
 
 
@@ -62,6 +60,37 @@ class ArxivConfig:
 
 
 @dataclass
+class TestingConfig:
+    test_data_dir: str = "tests/test_data"
+    samples_per_category: int = 5
+    k_values: List[int] = None
+    score_threshold: Optional[float] = None
+    search_limit: int = 20
+    chunks_per_query: int = 10
+
+    def __post_init__(self):
+        if self.k_values is None:
+            self.k_values = [5, 10]
+
+
+@dataclass
+class VectorFilterConfig:
+
+    model_path: str = None
+    use_filter: bool = True
+    _filter: Optional[object] = None
+
+    @property
+    def filter(self):
+        from src.core.embedding.vector_filter.gb_vector_filter import GradientBoostingVectorFilter
+        if self._filter is None and self.use_filter:
+            self._filter = GradientBoostingVectorFilter(
+                model_path=self.model_path,
+            )
+        return self._filter
+
+
+@dataclass
 class AppConfig:
     """Главная конфигурация"""
     chunking: ChunkingConfig = field(default_factory=ChunkingConfig)
@@ -70,6 +99,8 @@ class AppConfig:
     search: SearchConfig = field(default_factory=SearchConfig)
     bot: BotConfig = field(default_factory=BotConfig)
     arxiv: ArxivConfig = field(default_factory=ArxivConfig)
+    testing: TestingConfig = field(default_factory=TestingConfig)
+    vector_filter: VectorFilterConfig = field(default_factory=VectorFilterConfig)
     temp_dir: str = "./temp"
     log_dir: str = "./logs"
     log_level: str = "INFO"
@@ -119,6 +150,12 @@ def _load_from_env() -> AppConfig:
         config.arxiv.max_results = int(os.getenv("ARXIV_MAX_RESULTS"))
     if os.getenv("ARXIV_DELAY_SECONDS"):
         config.arxiv.delay_seconds = float(os.getenv("ARXIV_DELAY_SECONDS"))
+
+    # Vector filter config
+    if os.getenv("USE_VECTOR_FILTER"):
+        config.vector_filter.use_filter = os.getenv("USE_VECTOR_FILTER", "False").lower() == "true"
+    if os.getenv("VECTOR_FILTER_MODEL_PATH"):
+        config.vector_filter.model_path = os.getenv("VECTOR_FILTER_MODEL_PATH")
 
     # Общие настройки
     config.temp_dir = os.getenv("TEMP_DIR", config.temp_dir)
@@ -180,6 +217,13 @@ class Config:
     def log_level(self) -> str:
         return get_config().log_level
 
+    @property
+    def testing(self) -> TestingConfig:
+        return get_config().testing
 
-# Глобальный экземпляр
+    @property
+    def vector_filter(self) -> VectorFilterConfig:
+        return get_config().vector_filter
+
+
 config = Config()

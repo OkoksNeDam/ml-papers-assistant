@@ -1,0 +1,115 @@
+{
+  "timestamp": "20260325_014241",
+  "total_tests": 20,
+  "categories": [
+    "cs_CL",
+    "cs_CV",
+    "cs_RO",
+    "math_OC"
+  ],
+  "category_counts": {
+    "cs_CV": 15,
+    "cs_RO": 15,
+    "cs_CL": 15,
+    "math_OC": 15
+  },
+  "category_results": {
+    "cs_CL": {
+      "sample_count": 5,
+      "metrics": {
+        "precision@5": 0.6,
+        "recall@5": 0.2,
+        "precision@10": 0.4800000000000001,
+        "recall@10": 0.31999999999999995,
+        "average_precision": 0.7457990585511594
+      }
+    },
+    "cs_CV": {
+      "sample_count": 5,
+      "metrics": {
+        "precision@5": 0.56,
+        "recall@5": 0.18666666666666668,
+        "precision@10": 0.54,
+        "recall@10": 0.36,
+        "average_precision": 0.6222263087312107
+      }
+    },
+    "cs_RO": {
+      "sample_count": 5,
+      "metrics": {
+        "precision@5": 0.76,
+        "recall@5": 0.2533333333333333,
+        "precision@10": 0.5955555555555556,
+        "recall@10": 0.3866666666666667,
+        "average_precision": 0.7243569228928081
+      }
+    },
+    "math_OC": {
+      "sample_count": 5,
+      "metrics": {
+        "precision@5": 0.64,
+        "recall@5": 0.21333333333333332,
+        "precision@10": 0.5571428571428572,
+        "recall@10": 0.3333333333333333,
+        "average_precision": 0.844972391805725
+      }
+    },
+    "overall": {
+      "precision@5": 0.64,
+      "recall@5": 0.21333333333333332,
+      "precision@10": 0.5431746031746032,
+      "recall@10": 0.35,
+      "average_precision": 0.7343386704952258
+    }
+  },
+  "confusion_matrix": {
+    "cs_CL": {
+      "cs_CV": 18,
+      "cs_CL": 24,
+      "cs_RO": 8
+    },
+    "cs_CV": {
+      "cs_CV": 27,
+      "cs_CL": 10,
+      "cs_RO": 13
+    },
+    "cs_RO": {
+      "cs_CL": 4,
+      "cs_CV": 16,
+      "cs_RO": 29
+    },
+    "math_OC": {
+      "math_OC": 25,
+      "cs_RO": 10,
+      "cs_CL": 5,
+      "cs_CV": 2
+    }
+  },
+  "most_confused": [
+    [
+      "cs_CL",
+      "cs_CV",
+      18
+    ],
+    [
+      "cs_RO",
+      "cs_CV",
+      16
+    ],
+    [
+      "cs_CV",
+      "cs_RO",
+      13
+    ],
+    [
+      "cs_CV",
+      "cs_CL",
+      10
+    ],
+    [
+      "math_OC",
+      "cs_RO",
+      10
+    ]
+  ]
+}

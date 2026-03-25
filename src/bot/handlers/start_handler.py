@@ -1,6 +1,3 @@
-# src/bot/handlers/start_handler.py
-"""Обработчик команды /start"""
-
 from telegram import Update
 from telegram.ext import ContextTypes
 
@@ -8,8 +5,6 @@ from src.bot.handlers.base_handler import BaseHandler
 
 
 class StartHandler(BaseHandler):
-    """Обработчик команды start"""
-
     def can_handle(self, update: Update) -> bool:
         return update.message and update.message.text == "/start"
 

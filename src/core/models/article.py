@@ -1,16 +1,10 @@
-# src/core/models/article.py
-"""Модель статьи"""
-
+import uuid
 from dataclasses import dataclass, field
 from typing import List, Optional, Dict, Any
-import uuid
 
 
 @dataclass
 class Article:
-    """
-    Модель статьи - чистый объект данных
-    """
     id: str
     title: str
     text: str
@@ -22,9 +16,12 @@ class Article:
 
     @classmethod
     def create(cls, title: str, text: str, **kwargs) -> "Article":
-        """Фабричный метод для создания статьи с генерацией ID"""
+        metadata = kwargs.get('metadata', {})
+        article_id = metadata.get('arxiv_url', '')
+        if not article_id:
+            article_id = str(uuid.uuid4())
         return cls(
-            id=str(uuid.uuid4()),
+            id=article_id,
             title=title,
             text=text,
             **kwargs

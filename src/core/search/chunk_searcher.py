@@ -26,9 +26,10 @@ class ChunkSearcher(IChunkSearcher):
         text: str,
         limit: int = 10,
         threshold: Optional[float] = None
-    ) -> List[Dict[str, Any]]:
-        """Ищет похожие чанки по тексту"""
+    ) -> Optional[List[Dict[str, Any]]]:
         vector = self._embedder.encode_single(text)
+        if not vector:
+            return None
         return self._search_and_enrich(vector, limit, threshold)
 
     def search_by_vector(
@@ -40,21 +41,9 @@ class ChunkSearcher(IChunkSearcher):
         """Ищет похожие чанки по вектору"""
         return self._search_and_enrich(vector, limit, threshold)
 
-    def _search_and_enrich(
-        self,
-        vector: List[float],
-        limit: int,
-        threshold: Optional[float]
-    ) -> List[Dict[str, Any]]:
-        """Поиск и обогащение результатов"""
-        # Поиск в векторном индексе
-        vector_results = self._vector_index.search(
-            vector=vector,
-            limit=limit,
-            threshold=threshold
-        )
+    def _search_and_enrich(self, vector, limit, threshold):
+        vector_results = self._vector_index.search(vector, limit, threshold)
 
-        # Форматирование результатов
         enriched_results = []
         for vr in vector_results:
             enriched_results.append({
@@ -67,6 +56,7 @@ class ChunkSearcher(IChunkSearcher):
                 "authors": vr["payload"].get("authors", []),
                 "date": vr["payload"].get("date"),
                 "source": vr["payload"].get("source"),
+                "arxiv_url": vr["payload"].get("arxiv_url", ""),
             })
 
         return enriched_results

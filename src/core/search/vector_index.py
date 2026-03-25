@@ -4,6 +4,8 @@
 from typing import List, Dict, Any, Optional
 from qdrant_client import QdrantClient
 
+from src.config.config_schema import Config
+
 
 class QdrantVectorIndex:
     """
@@ -11,20 +13,13 @@ class QdrantVectorIndex:
     Не знает о структуре чанков, только о векторах и их ID
     """
 
-    def __init__(
-            self,
-            collection_name: str,
-            use_local: bool = True,
-            local_path: str = "./qdrant_data",
-            host: str = "localhost",
-            port: int = 6333
-    ):
-        self.collection_name = collection_name
+    def __init__(self, config: Config):
+        self.collection_name = config.qdrant.collection_name
 
-        if use_local:
-            self._client = QdrantClient(path=local_path)
+        if config.qdrant.use_local:
+            self._client = QdrantClient(path=config.qdrant.local_path)
         else:
-            self._client = QdrantClient(host=host, port=port)
+            self._client = QdrantClient(host=config.qdrant.host, port=config.qdrant.port)
 
     def search(
             self,

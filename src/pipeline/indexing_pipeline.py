@@ -1,5 +1,3 @@
-"""Пайплайн индексации"""
-
 from typing import List
 
 from src.core.models.article import Article
@@ -8,11 +6,6 @@ from src.pipeline.interfaces import IPipelineStep, IPipeline
 
 
 class IndexingPipeline(IPipeline[Article, List[str]]):
-    """
-    Пайплайн индексации статьи (Composite Pattern)
-    Последовательно применяет шаги: чанкинг -> эмбеддинг -> сохранение
-    """
-
     def __init__(
             self,
             chunking_step: IPipelineStep[Article, List[Chunk]],

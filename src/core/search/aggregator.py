@@ -1,24 +1,14 @@
-"""Агрегатор результатов поиска"""
-
 from typing import List, Dict, Any
 from collections import defaultdict
 
 
 class MaxSumAggregator:
-    """Агрегатор с методом MAX_SUM"""
-
-    def aggregate(
-            self,
-            query_chunks_count: int,
-            search_results: List[Dict[str, Any]]
-    ) -> List[Dict[str, Any]]:
-        """Агрегирует результаты поиска чанков в рейтинг статей"""
-
-        # Собираем максимальные scores для каждой статьи и чанка
+    def aggregate(self, query_chunks_count: int, search_results: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
         article_best_scores = defaultdict(dict)
-        article_titles = {}  # <- ДОБАВЛЯЕМ словарь для хранения названий
-        article_authors = {}  # <- для авторов (опционально)
-        article_dates = {}  # <- для дат
+        article_titles = {}
+        article_authors = {}
+        article_dates = {}
+        article_arxiv_urls = {}
 
         for result in search_results:
             article_id = result.get("article_id")
@@ -27,22 +17,22 @@ class MaxSumAggregator:
             title = result.get("title", "")
             authors = result.get("authors", [])
             date = result.get("date", "")
+            arxiv_url = result.get("arxiv_url", "")
 
             if article_id:
-                # Сохраняем название статьи (берем первое попавшееся)
                 if article_id not in article_titles and title:
                     article_titles[article_id] = title
                 if article_id not in article_authors and authors:
                     article_authors[article_id] = authors
                 if article_id not in article_dates and date:
                     article_dates[article_id] = date
+                if article_id not in article_arxiv_urls and arxiv_url:
+                    article_arxiv_urls[article_id] = arxiv_url
 
-                # Сохраняем лучший score для этой пары (статья, чанк запроса)
                 if query_idx not in article_best_scores[article_id] or \
-                        score > article_best_scores[article_id][query_idx]:
+                   score > article_best_scores[article_id][query_idx]:
                     article_best_scores[article_id][query_idx] = score
 
-        # Формируем результаты
         scores = []
         for article_id, best_scores in article_best_scores.items():
             chunk_scores = [0.0] * query_chunks_count
@@ -56,13 +46,14 @@ class MaxSumAggregator:
 
             scores.append({
                 "article_id": article_id,
-                "title": article_titles.get(article_id, "Unknown"),  # <- ДОБАВЛЯЕМ title
-                "authors": article_authors.get(article_id, []),  # <- ДОБАВЛЯЕМ authors
-                "date": article_dates.get(article_id, ""),  # <- ДОБАВЛЯЕМ date
+                "title": article_titles.get(article_id, "Unknown"),
+                "authors": article_authors.get(article_id, []),
+                "date": article_dates.get(article_id, ""),
+                "arxiv_url": article_arxiv_urls.get(article_id, ""),
                 "score": normalized_score,
                 "total_score": total_score,
                 "max_score": max(chunk_scores) if chunk_scores else 0,
-                "matched_chunks": matched_chunks,
+                "matched_chunks": matched_chunks
             })
 
         scores.sort(key=lambda x: x["score"], reverse=True)
