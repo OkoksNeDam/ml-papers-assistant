@@ -54,7 +54,7 @@ def main():
 
         if stats['points_count'] == 0:
             print("\n⚠️ База данных пуста. Загрузите статьи командой:")
-            print("   python scripts/download_arxiv.py --categories cs.LG --max-per-category 10")
+            print("   python scripts/download_and_index_articles.py --categories cs.LG --max-per-category 10")
             return
 
         # Список статей
@@ -70,6 +70,7 @@ def main():
                 print(f"\n{i}. ID: {article['article_id']}")
                 title = article['title'][:80] + "..." if len(article['title']) > 80 else article['title']
                 print(f"   Название: {title}")
+                print(f"   arxiv_url: {article.get('arxiv_url')}")
                 authors = article.get('authors', [])
                 if authors:
                     authors_str = ', '.join(authors[:3])

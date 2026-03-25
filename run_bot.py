@@ -4,9 +4,6 @@ import os
 import sys
 import logging
 
-# Добавляем путь к src
-from src.bot.handlers.callback_handler import handle_report_callback
-
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Правильные импорты для python-telegram-bot v20+
@@ -127,7 +124,6 @@ def main():
         # Регистрация обработчиков
         application.add_handler(CommandHandler("start", start_handler.process))
         application.add_handler(MessageHandler(filters.Document.ALL, document_handler.process))
-        application.add_handler(CallbackQueryHandler(handle_report_callback, pattern="^report_"))
 
         logger.info("🤖 Бот запущен!")
         print("\n" + "=" * 60)

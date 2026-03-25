@@ -241,6 +241,7 @@ def main():
         try:
             title = article.title[:60] + "..." if len(article.title) > 60 else article.title
             print(f"  [{i}/{len(articles)}] {title}", end=" ")
+            print(f"  URL: {article.metadata['arxiv_url']}")
             chunk_ids = pipeline.execute(article)
             print(f"✓ {len(chunk_ids)} чанков")
             indexed_count += 1
