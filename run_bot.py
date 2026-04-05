@@ -1,4 +1,6 @@
+from src.bot.filters.url_filter import ArxivURLFilter
 from src.bot.handlers.text_handler import TextHandler
+from src.bot.handlers.url_handler import URLHandler
 from src.core.factory.core_factory import CoreFactory, CoreComponents
 from src.utils.setup_logging import setup_logging
 from telegram.ext import Application, CommandHandler, MessageHandler, filters
@@ -65,10 +67,12 @@ def run_bot():
         start_handler = StartHandler()
         document_handler = DocumentHandler(bot_service)
         text_handler = TextHandler(bot_service)
+        url_handler = URLHandler(bot_service)
 
         application.add_handler(CommandHandler("start", start_handler.process))
         application.add_handler(MessageHandler(filters.Document.ALL, document_handler.process))
-        application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND, text_handler.process))
+        application.add_handler(MessageHandler(ArxivURLFilter(), url_handler.process))
+        application.add_handler(MessageHandler(filters.TEXT & ~filters.COMMAND & ~ArxivURLFilter(), text_handler.process))
 
         logger.info("Bot was successfully started.\n" +
                     f"TMP dir: {config.temp_dir}\n" +
@@ -77,7 +81,7 @@ def run_bot():
                     f"DB port: {config.qdrant.port}\n" +
                     f"Encoder model: {config.embedding.model_name}\n")
 
-        application.run_polling()
+        application.run_polling(drop_pending_updates=True)
 
     except Exception as e:
         logger.error(f"ERROR while starting bot: {e}")

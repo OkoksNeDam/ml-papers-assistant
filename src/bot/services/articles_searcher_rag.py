@@ -24,10 +24,12 @@ class ArticlesSearcherRAG:
     def run(self):
         ollama_prompt = self.__construct_llm_query()
         ollama_response = self.__get_ollama_response(ollama_prompt)
-        logger.info(f"ollama response: {ollama_response}")
         queries_for_search = self.__create_queries_for_search(ollama_response)
         logger.info(f"queries for search: {queries_for_search}")
         search_results = self.__search_similar(query_chunks=queries_for_search)
+        logger.info(f"search results: {search_results}")
+        if not search_results:
+            return "Didn't find any results"
         formatted_response = self.__construct_llm_found_articles_response(search_results)
         return formatted_response
 
@@ -66,6 +68,7 @@ class ArticlesSearcherRAG:
 
     def __get_ollama_response(self, prompt):
         response = ollama.chat(model='llama3', messages=[{'role': 'user', 'content': prompt}])
+        logger.info(f"ollama response: {response.message.content}")
         response_json = None
         try:
             response_json = json.loads(response.message.content)

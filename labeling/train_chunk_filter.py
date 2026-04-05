@@ -119,8 +119,8 @@ def train_gradient_boosting_filter():
 
     os.makedirs("models", exist_ok=True)
 
-    joblib.dump(best_clf, "models/chunk_filter_gb.pkl")
-    print("\n✅ Лучшая модель сохранена в models/chunk_filter_gb.pkl")
+    joblib.dump(best_clf, "models/chunk_filter/chunk_filter_gb.pkl")
+    print("\n✅ Лучшая модель сохранена в models/chunk_filter/chunk_filter_gb.pkl")
 
     errors = []
     for i, (true, pred, text) in enumerate(zip(y_test, y_pred_best, X_test)):

@@ -22,7 +22,6 @@ class ArxivCategoryCollector(ICollector):
         "cs.CL": "Computation and Language",
         "cs.AI": "Artificial Intelligence",
         "stat.ML": "Statistics - Machine Learning",
-        "cs.NE": "Neural and Evolutionary Computing",
     }
 
     def __init__(
@@ -67,8 +66,6 @@ class ArxivCategoryCollector(ICollector):
                     if paper.entry_id in seen_ids:
                         continue
 
-                    paper.pdf_url = self._arxiv_to_pdf_url(paper.entry_id)
-
                     seen_ids.add(paper.entry_id)
 
                     full_text = self._get_full_text_paper(paper)
@@ -95,18 +92,20 @@ class ArxivCategoryCollector(ICollector):
     def _get_full_text_paper(self, paper) -> str:
         full_text = paper.summary
 
-        pdf_bytes = self._download_pdf(paper.pdf_url)
+        pdf_bytes = self.download_pdf(paper.pdf_url)
         if pdf_bytes:
-            pdf_text = self._extract_text_from_pdf(pdf_bytes)
+            pdf_text = self.extract_text_from_pdf(pdf_bytes)
             if pdf_text:
                 full_text += "\n\n" + pdf_text
 
         return full_text
 
-    def _arxiv_to_pdf_url(self, arxiv_url: str):
+    @staticmethod
+    def arxiv_to_pdf_url(arxiv_url: str):
         return arxiv_url.replace("abs", "pdf")
 
-    def _download_pdf(self, url: str) -> Optional[bytes]:
+    @staticmethod
+    def download_pdf(url: str) -> Optional[bytes]:
         try:
             with urllib.request.urlopen(url, timeout=30) as response:
                 return response.read()
@@ -114,7 +113,8 @@ class ArxivCategoryCollector(ICollector):
             logger.error(f"ERROR while downloading pdf from {url}: {e}")
             return None
 
-    def _extract_text_from_pdf(self, pdf_bytes: bytes) -> str:
+    @staticmethod
+    def extract_text_from_pdf(pdf_bytes: bytes) -> str:
         try:
             pdf_stream = io.BytesIO(pdf_bytes)
             text = extract_text(pdf_stream)

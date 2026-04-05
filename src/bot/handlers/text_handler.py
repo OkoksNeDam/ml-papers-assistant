@@ -2,6 +2,7 @@ from telegram import Update
 from telegram.ext import ContextTypes
 
 from src.bot.services.articles_searcher_rag import ArticlesSearcherRAG
+from src.collectors.arxiv_collector import ArxivCategoryCollector
 from src.config.config_schema import config
 from src.core.factory.core_factory import CoreComponents, CoreFactory
 from src.core.search.aggregator import create_aggregator
@@ -16,8 +17,12 @@ class TextHandler:
         self.bot_service = bot_service
 
     async def process(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        logger.info("Started handling text")
+
         message = update.message
         text = message.text
+
+        logger.info(f"User message: {text}")
 
         core_components = [
             CoreComponents.RECURSIVE_CHUNKER,
@@ -47,8 +52,12 @@ class TextHandler:
                                                 aggregator=aggregator,
                                                 chunk_searcher=chunk_searcher,
                                                 config=config)
-        formatted_response = articles_searcher.run()
+        try:
+            formatted_response = articles_searcher.run()
 
-        await message.reply_text(
-            formatted_response
-        )
+            await message.reply_text(
+                formatted_response
+            )
+        except Exception as e:
+            logger.error(f"Error during searching articles: {e}")
+            await message.reply_text("Error during searching articles")

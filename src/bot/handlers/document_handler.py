@@ -17,6 +17,8 @@ class DocumentHandler:
         self._bot_service = bot_service
 
     async def process(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
+        logger.info("Started handling document")
+
         message = update.message
         document = message.document
         user = update.effective_user
@@ -79,8 +81,6 @@ class DocumentHandler:
 
                 for i, result in enumerate(results, 1):
                     title = result.get('title', 'No title')
-                    score = result.get('score', 0)
-                    matched_chunks = result.get('matched_chunks', 0)
                     authors = result.get('authors', [])
                     date = result.get('date', '')
                     arxiv_url = result.get('arxiv_url', '')
@@ -89,8 +89,6 @@ class DocumentHandler:
                         title = title[:60] + "..."
 
                     response += f"{i}. {title}\n"
-                    response += f"   📊 Score: {score:.4f}\n"
-                    response += f"   📑 Matched chunks: {matched_chunks}\n"
                     response += f"   🔗 URL: ({arxiv_url})\n"
 
                     if authors:

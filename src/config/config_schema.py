@@ -17,7 +17,7 @@ class ChunkingConfig:
 @dataclass
 class EmbeddingConfig:
     """Конфигурация эмбеддингов"""
-    model_name: str = "sentence-transformers/all-MiniLM-L6-v2"
+    model_name: str = None
     batch_size: int = 32
 
 
@@ -130,8 +130,8 @@ def _load_from_env() -> AppConfig:
         config.chunking.chunk_overlap = int(os.getenv("CHUNK_OVERLAP"))
 
     # EmbeddingConfig
-    if os.getenv("EMBEDDING_MODEL_NAME"):
-        config.embedding.model_name = os.getenv("EMBEDDING_MODEL_NAME")
+    if os.getenv("ENCODER_MODEL_NAME_OR_PATH"):
+        config.embedding.model_name = os.getenv("ENCODER_MODEL_NAME_OR_PATH")
 
     # SearchConfig
     if os.getenv("SEARCH_DEFAULT_LIMIT"):

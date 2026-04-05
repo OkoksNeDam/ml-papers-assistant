@@ -11,10 +11,11 @@ class StartHandler(BaseHandler):
     async def process(self, update: Update, context: ContextTypes.DEFAULT_TYPE):
         user = update.effective_user
         welcome_message = (
-            f"👋 Привет, {user.first_name}!\n\n"
-            "Я бот для поиска похожих статей в вашей базе.\n\n"
-            "📁 Отправьте мне текстовый файл, и я найду похожие статьи.\n\n"
-            "📝 Поддерживаемые форматы: .txt, .py, .json, .csv, .md\n\n"
-            "⚡️ Максимальный размер файла: 20 MB"
+            f"👋 Hello, {user.first_name}!\n\n"
+            "I am a bot for searching similar ML articles.\n\n"
+            "How to use me?\n\n"
+            "📁 Send me the article in PDF or TXT format and I will send you a list of similar ones. \n\n"
+            "🔗 You can also send me a link to the origin article.\n\n"
+            "📝 Additionally, you can send me a rough description of what kind of article you would like to find.\n\n"
         )
         await update.message.reply_text(welcome_message)
